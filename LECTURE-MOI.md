@@ -108,6 +108,35 @@ expressions) : `python3 gen-grec.py export ../assets/img/perso`. Les vignettes
 (carte de la Grèce, l'assemblée, la trière, Marathon, l'alliance) et le décor de
 l'agora sont dans `assets/img/`.
 
+## Décors par lieu
+
+Chaque étape peut définir un champ `decor` (repli : l'agora). Six lieux
+disponibles : `campagne` (dettes des paysans), `pnyx` (l'assemblée),
+`port` (le Pirée, la flotte), `mer` (Salamine, Délos, expéditions),
+`chantier` (l'Acropole en travaux), `guerre` (plaine de bataille, camp).
+Les fins d'échec et de mandat acceptent aussi `decor`. Le générateur
+`outils/gen-decors.py` produit les six fonds :
+`python3 gen-decors.py export ../assets/img`.
+
+Habillage céramique : options de décision en **ostraka** (tessons numérotés
+α, β, γ — clin d'œil à l'ostracisme), méandre discret au bas de la case et en
+haut des modales, et le personnage de la case **réagit** à ta décision
+(expression et petit sursaut), visible derrière la fenêtre de conséquences.
+
+## Frise chronologique et récap d'acte
+
+La barre de progression est une **frise chronologique** : cinq segments datés
+(dates-ancrage « v. 594 · 490 · v. 460 · 440 · 415 → 403 av. J.-C. »), l'acte en
+cours mis en évidence, un point par décision. Réglages dans
+`stratege-data.js` : `frise[]` (num + date par acte), `friseFin`, `friseEre`.
+Sans `frise`, le moteur retombe sur l'ancienne barre à points (compatibilité
+Legatus).
+
+À chaque intermède, un **récap de l'acte qui s'achève** (carte parchemin)
+résume l'impact net des décisions de l'acte : pastilles par jauge, phrase de
+synthèse (plus forte avancée / plus fort recul) et rappel du nombre de
+décisions prises malgré la mise en garde des documents.
+
 ## Trame sonore
 
 Le fichier `assets/audio/stratege-trame.mp3` est, **pour l'instant, la trame de
@@ -116,7 +145,8 @@ si tu veux ; le lecteur est dans `assets/js/stratege-audio.js`.
 
 ## Validation
 
-Le jeu complet a été vérifié par un harnais jsdom qui joue des parties entières
+Le harnais est livré (`outils/harnais-demokratia.js`, lancer `npm i jsdom` puis
+`node outils/harnais-demokratia.js`). Il joue des parties entières
 (jeu sage, imprudent, timide, mauvais) sur les **trois niveaux** : amorçage, 20
 décisions, intermèdes et malus d'acte, conséquences, bilans et fins d'échec, sans
 erreur d'exécution.

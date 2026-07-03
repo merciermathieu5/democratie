@@ -15,7 +15,7 @@
     piece:'<circle cx="12" cy="12" r="9" fill="#3A2E26"/><circle cx="12" cy="12" r="6.4" fill="none" stroke="#F2E7CF" stroke-width="1.1"/><path d="M13.5 8.5 C10 8 9.5 11 12 11.6 C14.5 12.2 14 15.4 10.6 15" fill="none" stroke="#F2E7CF" stroke-width="1.3" stroke-linecap="round"/>'
   };
 
-  var etat, flags, persistants, idx, enRevolte, criseTresor, faillite, finForcee, axesPrec, DIFF;
+  var etat, flags, persistants, idx, enRevolte, criseTresor, faillite, finForcee, axesPrec, finie, DIFF;
   var GEN_VERROU=0;   // jeton de génération : invalide un compte à rebours quand la scène change
   var journal=[];     // journal du mandat : une entrée par décision (pour le bilan de fin)
   var aConnuRevolte=false;  // au moins une révolte a éclaté durant le mandat ?
@@ -28,7 +28,7 @@
     return (G.difficultes && G.difficultes[G.difficultes.defaut||"legat"]) ||
            { nom:"Légat", seuilRevolte:30, seuilPaix:42, attenuation:0.5, bleed:2, revenuMod:1, malusActeMod:1 };
   }
-  function init(){ etat=Object.assign({},G.etatInitial); flags={}; persistants=[]; idx=0; enRevolte=false; criseTresor=false; faillite=false; finForcee=null; axesPrec=null; journal=[]; aConnuRevolte=false; if(!DIFF)DIFF=diffDefaut(); }
+  function init(){ etat=Object.assign({},G.etatInitial); flags={}; persistants=[]; idx=0; enRevolte=false; criseTresor=false; faillite=false; finForcee=null; axesPrec=null; finie=false; journal=[]; aConnuRevolte=false; if(!DIFF)DIFF=diffDefaut(); }
 
   function el(s){ return document.querySelector(s); }
   function creer(t,c,h){ var n=document.createElement(t); if(c)n.className=c; if(h!=null)n.innerHTML=h; return n; }
@@ -59,8 +59,12 @@
   /* ---------- jauges ---------- */
   function rendreJauges(deltas){
     var b=el("#jauges"); b.innerHTML="";
+    var avecMenace=(!finie && etat.pressionSparte>0);
+    b.classList.toggle("avec-menace", avecMenace);
     if(enRevolte) b.appendChild(creer("div","revolte-banner","\u2694 La cité est déchirée : les progrès s'arrêtent et l'argent ne rentre plus"));
     if(criseTresor) b.appendChild(creer("div","revolte-banner","\u26A0 Trésor vide : la cité ne peut plus payer sa flotte ni son grain"));
+    if(avecMenace) b.appendChild(banniereSparte(etat.pressionSparte));
+    var cible = avecMenace ? creer("div","jauges-grille") : b;   // 2×2 à droite de la pression
     G.jauges.forEach(function(j){
       var v=etat[j.id];
       var carte=creer("div","jauge");
@@ -80,8 +84,28 @@
         var txt=(r>=0?"+"+r:""+r)+" dr. / tour"+(enRevolte?" (crise)":"");
         corps.appendChild(creer("div","jauge-revenu"+(r<=0?" nul":""), txt));
       }
-      carte.appendChild(corps); b.appendChild(carte);
+      carte.appendChild(corps); cible.appendChild(carte);
     });
+    if(avecMenace) b.appendChild(cible);
+  }
+
+  /* ---------- pression de Sparte (climax des actes IV-V) ---------- */
+  function banniereSparte(p){
+    p=clamp(p,0,100);
+    var niv = p>=78 ? "haut" : (p>=45 ? "moyen" : "bas");
+    var note = niv==="haut" ? "Sparte est aux portes d'Athènes — l'assaut est imminent"
+             : niv==="moyen" ? "La guerre du Péloponnèse fait rage"
+             : "Sparte surveille la puissance d'Athènes";
+    var box=creer("div","menace-sparte niv-"+niv);
+    var tete=creer("div","menace-tete");
+    tete.appendChild(creer("span","menace-ic","\u039B"));
+    tete.appendChild(creer("span","menace-titre","Pression de Sparte"));
+    tete.appendChild(creer("span","menace-pct",Math.round(p)+" %"));
+    box.appendChild(tete);
+    var rail=creer("div","menace-rail"); var fill=creer("div","menace-fill"); fill.style.width=p+"%";
+    rail.appendChild(fill); box.appendChild(rail);
+    box.appendChild(creer("div","menace-note",esc(note)));
+    return box;
   }
 
   /* ---------- indicateurs de trajectoire (sous les décisions) ---------- */
@@ -190,7 +214,7 @@
     var scene=el("#scene"); scene.innerHTML="";
     var row=creer("div","scene-doc");
     var sc=creer("div","case "+(o.ambiance||"jour"));
-    sc.style.backgroundImage="url('assets/img/decor-agora.svg')";
+    sc.style.backgroundImage="url('assets/img/decor-"+(o.decor||"agora")+".svg')";
     var img=document.createElement("img"); img.className="perso entre"; img.alt=o.nom||"";
     img.src=persoSrc(o.perso||"conseiller", o.expr||"neutre");
     sc.appendChild(img);
@@ -335,7 +359,7 @@
     var b=creer("button","btn btn-primaire",esc(I.bouton));
     b.addEventListener("click",function(){ etape(0); });
     act.appendChild(b); bas.appendChild(act);
-    rendreScene({ perso:I.perso, expr:I.expr, ambiance:I.ambiance, nom:I.nom, texte:I.texte, document:I.document, html:bas });
+    rendreScene({ perso:I.perso, expr:I.expr, ambiance:I.ambiance, decor:I.decor, nom:I.nom, texte:I.texte, document:I.document, html:bas });
     son("refleter", etat, etatSonore());
   }
 
@@ -360,10 +384,13 @@
       }
     }
     var go=gameOver(); if(go) return finEchec(go);
+    if(e.pressionActe) etat.pressionSparte = Math.max(etat.pressionSparte||0, e.pressionActe);
     son("evenement","acte"); son("refleter", etat, etatSonore());
     rendreJauges(deltas);
     var scene=el("#scene"); scene.innerHTML="";
     var box=creer("div","interlude "+(e.ambiance||"jour"));
+    var rec=recapActe(i>0 ? G.etapes[i-1].acte : null);
+    if(rec) box.appendChild(rec);
     box.appendChild(creer("div","int-acte",esc(e.acte)));
     box.appendChild(creer("div","int-texte",esc(e.acteIntro)));
     if(e.acteMalusNote) box.appendChild(creer("div","int-strain",esc(e.acteMalusNote)));
@@ -374,6 +401,45 @@
     act.appendChild(b); box.appendChild(act);
     scene.appendChild(box);
     window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  /* ---------- récap de l'acte qui s'achève (affiché à l'intermède) ---------- */
+  // Somme l'impact propre des décisions de l'acte (journal : coûts + effets,
+  // hors revenu passif et malus d'acte) et en tire une courte synthèse.
+  function recapActe(acte){
+    if(!acte) return null;
+    var entrees=journal.filter(function(j){ return j.acte===acte; });
+    if(!entrees.length) return null;
+    var noms={romanisation:"D\u00e9mocratie",stabilite:"Paix sociale",faveur:"Soutien du peuple",tresor:"Tr\u00e9sor"};
+    var art ={romanisation:"la d\u00e9mocratie",stabilite:"la paix sociale",faveur:"le soutien du peuple"};
+    var tot={};
+    entrees.forEach(function(j){ Object.keys(j.deltas||{}).forEach(function(k){ tot[k]=(tot[k]||0)+j.deltas[k]; }); });
+    var box=creer("div","recap-acte");
+    box.appendChild(creer("div","recap-kicker","L'acte qui s'ach\u00e8ve"));
+    box.appendChild(creer("div","recap-titre",esc(acte)));
+    var chips=creer("div","recap-chips"), any=false;
+    ["romanisation","stabilite","faveur","tresor"].forEach(function(k){
+      if(tot[k]){ any=true;
+        chips.appendChild(creer("span","chip "+(tot[k]>0?"d-plus":"d-moins"),
+          (tot[k]>0?"+":"")+tot[k]+" "+noms[k]+(k==="tresor"?" dr.":""))); }
+    });
+    if(!any) chips.appendChild(creer("span","chip neutre","Jauges stables"));
+    box.appendChild(chips);
+    // synthèse : plus forte hausse et plus forte baisse (hors trésor)
+    var haut=null, bas=null;
+    ["romanisation","stabilite","faveur"].forEach(function(k){
+      if((tot[k]||0)>0 && (haut===null || tot[k]>tot[haut])) haut=k;
+      if((tot[k]||0)<0 && (bas===null  || tot[k]<tot[bas]))  bas=k;
+    });
+    var ph="";
+    if(haut) ph="Tes d\u00e9cisions ont surtout fait avancer "+art[haut]+" ("+(tot[haut]>0?"+":"")+tot[haut]+").";
+    if(bas)  ph+= (ph?" C'est ":"Tes d\u00e9cisions ont surtout co\u00fbt\u00e9 \u00e0 ")+
+                  (ph? art[bas]+" qui en a pay\u00e9 le prix ("+tot[bas]+")." : art[bas]+" ("+tot[bas]+").");
+    if(ph) box.appendChild(creer("div","recap-phrase",esc(ph)));
+    var contre=entrees.filter(function(j){ return j.contreDoc; }).length;
+    if(contre) box.appendChild(creer("div","recap-doc","\uD83D\uDCDC "+contre+
+      (contre>1?" d\u00e9cisions prises":" d\u00e9cision prise")+" malgr\u00e9 la mise en garde des documents."));
+    return box;
   }
 
   /* ---------- étape ---------- */
@@ -417,7 +483,7 @@
     bas.appendChild(rendreAxes(ms));
 
     rendreJauges(malus);
-    rendreScene({ perso:e.perso, expr:e.expr, ambiance:e.ambiance, nom:e.nom,
+    rendreScene({ perso:e.perso, expr:e.expr, ambiance:e.ambiance, decor:e.decor, nom:e.nom,
                   texte:contexte, alerte:alerte, document:e.document, docs:docs, html:bas });
     if(verrou) verrouillerChoix(boutonsChoix, verrou, ms);
     son("refleter", etat, etatSonore());
@@ -504,6 +570,7 @@
                    consequence:opt.consequence+(note?" "+note:""), deltas:Object.assign({},deltas), contreDoc:dAlerte });
     if(opt.flag) flags[opt.flag]=true;
     if(opt.finImposee) finForcee=opt.finImposee;
+    if(opt.pression) etat.pressionSparte = clamp((etat.pressionSparte||0)+opt.pression, 0, 100);
     if(opt.persistant) persistants.push(opt.persistant);
     var revenuTxt="";
     if(e.revenuApres){
@@ -522,6 +589,14 @@
     var tresorTxt = majTresor(deltas);
     var positif=estPositif(deltas);
     var expr=positif?"content":"inquiet";
+
+    // le personnage de la case réagit lui aussi (visible derrière la modale)
+    var persoScene=document.querySelector(".case .perso");
+    if(persoScene){
+      persoScene.src=persoSrc(e.perso||"conseiller", expr);
+      persoScene.classList.remove("entre");
+      persoScene.classList.add("reagit");
+    }
 
     // tableau de bord mis à jour (jauges animées en haut)
     rendreJauges(deltas);
@@ -585,19 +660,48 @@
 
   /* ---------- fins ---------- */
   function finEchec(type){
+    finie=true;
     var f=G.echecs[type]; rendreJauges();
     son("evenement","echec");
     var bas=ecranBilan(f, "Fin du mandat");
-    rendreScene({ perso:f.perso, expr:f.expr, ambiance:f.ambiance, nom:f.titre, texte:f.texte, html:bas });
+    rendreScene({ perso:f.perso, expr:f.expr, ambiance:f.ambiance, decor:f.decor, nom:f.titre, texte:f.texte, html:bas });
   }
   function bilan(){
+    finie=true;
     var c=G.bilans[G.bilans.length-1];
     for(var i=0;i<G.bilans.length;i++){ var cond=G.bilans[i].si, ok=true;
       Object.keys(cond).forEach(function(k){ if(etat[k]<cond[k]) ok=false; }); if(ok){ c=G.bilans[i]; break; } }
     rendreJauges();
     son("evenement", (etat.romanisation>=70 && etat.faveur>=55 && etat.stabilite>=45) ? "triomphe" : "fin");
     var bas=ecranBilan(c, "Fin du mandat · Bilan");
-    rendreScene({ perso:c.perso, expr:c.expr, ambiance:c.ambiance, nom:"Bilan de ton mandat", texte:c.texte, html:bas });
+    rendreScene({ perso:c.perso, expr:c.expr, ambiance:c.ambiance, decor:c.decor, nom:"Bilan de ton mandat", texte:c.texte, html:bas });
+  }
+
+  // Médaille de fin : emblème colonne (debout = la démocratie tient, brisée = elle tombe)
+  function svgMedaille(niv){
+    var centre = (niv==="sombre")
+      ? '<rect x="31" y="38" width="10" height="8" fill="currentColor"/><rect x="27" y="46" width="18" height="4" fill="currentColor"/><path d="M31 38l3-4 3 4 3-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>'
+      : '<rect x="31" y="27" width="10" height="19" fill="currentColor"/><rect x="27" y="23" width="18" height="4.5" fill="currentColor"/><rect x="27" y="46" width="18" height="4.5" fill="currentColor"/><path d="M33 27v19M37 27v19" stroke="#fff" stroke-width="1" opacity=".45"/>';
+    return '<svg viewBox="0 0 72 72" aria-hidden="true">'
+      + '<circle cx="36" cy="36" r="22" fill="currentColor" opacity=".12"/>'
+      + '<circle cx="36" cy="36" r="22" fill="none" stroke="currentColor" stroke-width="3"/>'
+      + '<path d="M14 51C8 41 9 28 18 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'
+      + '<path d="M14 46l-5-1M13 41l-5-2M14 36l-5-2M16 31l-5-3M19 26l-4-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+      + '<path d="M58 51c6-10 5-23-4-30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'
+      + '<path d="M58 46l5-1M59 41l5-2M58 36l5-2M56 31l5-3M53 26l4-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+      + centre + '</svg>';
+  }
+  function badgeRang(rang){
+    if(!rang) return null;
+    var niv=rang.niveau||"sombre";
+    var libelle={or:"Médaille d'or",argent:"Médaille d'argent",bronze:"Médaille de bronze",sombre:"Fin du mandat"}[niv]||"";
+    var box=creer("div","badge-rang badge-"+niv);
+    var med=creer("div","badge-medaille"); med.innerHTML=svgMedaille(niv); box.appendChild(med);
+    var txt=creer("div","badge-txt");
+    if(libelle) txt.appendChild(creer("div","badge-niveau",esc(libelle)));
+    txt.appendChild(creer("div","badge-nom",esc(rang.nom)));
+    box.appendChild(txt);
+    return box;
   }
 
   // contenu commun des écrans de fin : en-tête d'impression, verdict, trajectoire, journal, actions
@@ -608,6 +712,7 @@
     tete.appendChild(creer("div","kicker",kicker));
     if(DIFF && DIFF.nom) tete.appendChild(creer("div","bilan-niveau","Niveau : "+esc(DIFF.nom)));
     bas.appendChild(tete);
+    var bg=badgeRang(verdict.rang); if(bg) bas.appendChild(bg);
     bas.appendChild(creer("div","titre-acte",esc(verdict.titre)));
     bas.appendChild(creer("p","verdict-print",esc(verdict.texte)));   // doublon du verdict, imprimé seulement
     var grille=creer("div","bilan-grille");
@@ -667,7 +772,7 @@
       cur.items.push(en);
     });
     groupes.forEach(function(g,gi){
-      var ouvertParDefaut = (gi===0);
+      var ouvertParDefaut = false;
       var grp=creer("div","jacte"+(ouvertParDefaut?" ouvert":""));
       var tete=creer("button","jacte-tete"); tete.type="button";
       tete.setAttribute("aria-expanded", ouvertParDefaut?"true":"false");
@@ -761,13 +866,49 @@
 
   function roman(n){ if(!n||n<=0)return ""; var m=[[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]],r=""; for(var k=0;k<m.length;k++){while(n>=m[k][0]){r+=m[k][1];n-=m[k][0];}} return r; }
 
+  /* ---------- frise chronologique (progression datée par acte) ---------- */
+  // G.frise : [{num:"I", date:"v. 594"}, …] + G.friseFin ("403") + G.friseEre.
+  // Sans G.frise (autre jeu du moteur), on retombe sur l'ancienne barre à points.
+  var GROUPES_ACTES=null;
+  function grouperActes(){
+    if(GROUPES_ACTES) return GROUPES_ACTES;
+    var g=[], cur=null;
+    G.etapes.forEach(function(e,k){
+      if(!cur || cur.acte!==e.acte){ cur={acte:e.acte, debut:k, n:0}; g.push(cur); }
+      cur.n++;
+    });
+    GROUPES_ACTES=g; return g;
+  }
   function barreProgression(i){
     var e=G.etapes[i]||{};
     var box=creer("div","progression");
     box.appendChild(creer("div","prog-acte",esc(e.acte||"")));
-    var seg=creer("div","prog-seg");
-    for(var k=0;k<G.etapes.length;k++) seg.appendChild(creer("span","dot"+(k<i?" passe":"")+(k===i?" actuel":"")));
-    box.appendChild(seg);
+    var groupes=grouperActes();
+    if(G.frise && G.frise.length===groupes.length){
+      box.classList.add("frise");
+      var bande=creer("div","frise-bande");
+      groupes.forEach(function(ga,a){
+        var etatSeg = (i>=ga.debut+ga.n)?"passe":(i>=ga.debut?"actuel":"futur");
+        var seg=creer("div","frise-seg "+etatSeg);
+        var f=G.frise[a];
+        var haut=creer("div","fs-haut");
+        haut.appendChild(creer("span","fs-num",esc(f.num||"")));
+        if(f.date) haut.appendChild(creer("span","fs-date",esc(f.date)));
+        seg.appendChild(haut);
+        var dots=creer("div","fs-dots");
+        for(var k=ga.debut;k<ga.debut+ga.n;k++)
+          dots.appendChild(creer("span","dot"+(k<i?" passe":"")+(k===i?" actuel":"")));
+        seg.appendChild(dots);
+        bande.appendChild(seg);
+      });
+      if(G.friseFin) bande.appendChild(creer("div","frise-fin",esc(G.friseFin)));
+      box.appendChild(bande);
+      if(G.friseEre) box.appendChild(creer("div","frise-legende","ann\u00e9es "+esc(G.friseEre)));
+    } else {
+      var seg2=creer("div","prog-seg");
+      for(var k2=0;k2<G.etapes.length;k2++) seg2.appendChild(creer("span","dot"+(k2<i?" passe":"")+(k2===i?" actuel":"")));
+      box.appendChild(seg2);
+    }
     return box;
   }
 
