@@ -704,6 +704,33 @@
     return box;
   }
 
+  // Médaille de fin : emblème colonne (debout = la démocratie tient, brisée = elle tombe)
+  function svgMedaille(niv){
+    var centre = (niv==="sombre")
+      ? '<rect x="31" y="38" width="10" height="8" fill="currentColor"/><rect x="27" y="46" width="18" height="4" fill="currentColor"/><path d="M31 38l3-4 3 4 3-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>'
+      : '<rect x="31" y="27" width="10" height="19" fill="currentColor"/><rect x="27" y="23" width="18" height="4.5" fill="currentColor"/><rect x="27" y="46" width="18" height="4.5" fill="currentColor"/><path d="M33 27v19M37 27v19" stroke="#fff" stroke-width="1" opacity=".45"/>';
+    return '<svg viewBox="0 0 72 72" aria-hidden="true">'
+      + '<circle cx="36" cy="36" r="22" fill="currentColor" opacity=".12"/>'
+      + '<circle cx="36" cy="36" r="22" fill="none" stroke="currentColor" stroke-width="3"/>'
+      + '<path d="M14 51C8 41 9 28 18 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'
+      + '<path d="M14 46l-5-1M13 41l-5-2M14 36l-5-2M16 31l-5-3M19 26l-4-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+      + '<path d="M58 51c6-10 5-23-4-30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'
+      + '<path d="M58 46l5-1M59 41l5-2M58 36l5-2M56 31l5-3M53 26l4-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+      + centre + '</svg>';
+  }
+  function badgeRang(rang){
+    if(!rang) return null;
+    var niv=rang.niveau||"sombre";
+    var libelle={or:"Médaille d'or",argent:"Médaille d'argent",bronze:"Médaille de bronze",sombre:"Fin du mandat"}[niv]||"";
+    var box=creer("div","badge-rang badge-"+niv);
+    var med=creer("div","badge-medaille"); med.innerHTML=svgMedaille(niv); box.appendChild(med);
+    var txt=creer("div","badge-txt");
+    if(libelle) txt.appendChild(creer("div","badge-niveau",esc(libelle)));
+    txt.appendChild(creer("div","badge-nom",esc(rang.nom)));
+    box.appendChild(txt);
+    return box;
+  }
+
   // contenu commun des écrans de fin : en-tête d'impression, verdict, trajectoire, journal, actions
   function ecranBilan(verdict, kicker){
     var bas=creer("div","bilan-bas");
