@@ -15,8 +15,24 @@ h=f'''<!DOCTYPE html>
 {open('style.css').read()}</style></head>
 <body><div id="cadre"><header id="tete" hidden></header><main id="scene"><div id="fond"></div><div id="jeu"></div></main></div><div id="voile" hidden></div><div id="papier"></div>
 <script>
+/* Téléphone en mode « version pour ordinateur » : la page se croit large de 980 px et tout devient minuscule.
+   On recharge alors le jeu dans un cadre à la vraie largeur du téléphone, puis on l'agrandit. */
+window.PETIT = (() => {{
+  if (window.top !== window.self || !navigator.maxTouchPoints) return false;
+  const l = () => {{ const W = innerWidth, H = innerHeight, a = Math.min(screen.width, screen.height), b = Math.max(screen.width, screen.height), v = W > H ? b : a;
+    if (a < 600 && W / v > 1.25) return v;
+    return H / W > 1.62 && W >= 700 ? 400 : 0; }};
+  if (!l()) return false;
+  const c = document.createElement('iframe'); c.title = 'Demokratia'; c.src = location.href.split('#')[0] + '#telephone'; c.allow = 'autoplay; fullscreen';
+  const pose = () => {{ const v = l() || innerWidth, f = innerWidth / v; c.style.cssText = `position:fixed;left:0;top:0;border:0;width:${{v}}px;height:${{innerHeight / f}}px;transform:scale(${{f}});transform-origin:0 0`; }};
+  pose(); addEventListener('resize', pose); document.getElementById('cadre').remove(); document.body.append(c); return true;
+}})();
+</script>
+<script>
+if (!window.PETIT) {{
 const IMG = {json.dumps(IMG)};
 const CREDITS = {json.dumps(CR,ensure_ascii=False)};
 {js}
+}}
 </script></body></html>'''
 open('../index.html','w').write(h);print(len(h)//1024,'Ko')
