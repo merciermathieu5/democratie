@@ -2,8 +2,8 @@
 const ACTES = [
   { n: 1, nom: 'La naissance', an: '594 à 500', bg: 'solon', t: 'Quelques familles riches dirigent Athènes. C\'est une oligarchie, le pouvoir d\'un petit groupe. Mais les pauvres grondent.', toi: 'Tu viens d\'une famille d\'orateurs. À chaque acte, tu joues la génération suivante.' },
   { n: 2, nom: 'Face aux Perses', an: '490 à 477', bg: 'heros', t: 'L\'Empire perse est immense. Athènes est petite, mais ce sont ses citoyens qui la défendent.', toi: 'Ton arrière-petit-fils prend la parole. Il a connu la réforme de Clisthène.' },
-  { n: 3, nom: 'L\'âge d\'or', an: '462 à 440', bg: 'phidias', t: 'Les Perses sont repoussés et Athènes devient riche. Le peuple demande plus de pouvoir. Ses alliés paient, et commencent à se plaindre.', toi: 'Une nouvelle génération de ta famille parle au temps de Périclès.' },
-  { n: 4, nom: 'La guerre', an: '440 à 415', bg: 'murs', t: 'Athènes commande à des dizaines de cités. Sparte a peur de cette puissance. La guerre approche.', toi: 'Ton héritier doit parler à une foule inquiète, et parfois en colère.' },
+  { n: 3, nom: 'L\'âge d\'or', an: '462 à 440', bg: 'phidias', t: 'Les Perses sont repoussés et Athènes devient riche. Le peuple demande plus de pouvoir. Ses alliés paient et commencent à se plaindre.', toi: 'Une nouvelle génération de ta famille parle au temps de Périclès.' },
+  { n: 4, nom: 'La guerre', an: '440 à 415', bg: 'murs', t: 'Athènes commande à des dizaines de cités. Sparte a peur de cette puissance. La guerre approche.', toi: 'Ton héritier doit parler à une foule inquiète et parfois en colère.' },
   { n: 5, nom: 'La chute et le retour', an: '411 à 403', bg: 'lear', t: 'La guerre dure depuis vingt ans. Des hommes puissants disent que la démocratie est la cause de tous les malheurs.', toi: 'Le dernier orateur de ta famille va devoir la défendre.' }
 ];
 const MOMENTS = [
@@ -32,7 +32,7 @@ const MOMENTS = [
     gens: [['scribe', 'Lysis, 20 ans', 'Né libre à Athènes. Père athénien, mère de Milet.', 1, 'En 490, un père athénien suffit.'], ['femme', 'Mélitta, 32 ans', 'Née libre à Athènes. Ses deux parents sont athéniens.', 0, 'Les femmes n\'ont aucun droit politique.'], ['homme2', 'Démon, 60 ans', 'Athénien, pauvre. Il ne possède aucune terre.', 1, 'Même sans terre, un citoyen peut voter à l\'assemblée.'], ['forgeron', 'Céphale, 45 ans', 'Né à Syracuse. Il fabrique des boucliers ici depuis vingt ans.', 0, 'C\'est un métèque, un étranger qui vit à Athènes.'], ['garcon', 'Nicias, 14 ans', 'Né libre à Athènes. Ses deux parents sont athéniens.', 0, 'Il faut avoir 18 ans pour être inscrit comme citoyen.'], ['jeune', 'Syros, 25 ans', 'Acheté au marché. Il accompagne son maître partout.', 0, 'Un esclave n\'a aucun droit, même s\'il vit ici depuis toujours.']],
     fait: 'Sur dix habitants, environ un seul peut voter. La démocratie athénienne est directe, mais elle exclut presque tout le monde.', src: 'muniverssocial.ca ; Aristote, Constitution des Athéniens, 42' },
   { id: 'marathon', acte: 2, an: '490', titre: 'La plaine de Marathon', type: 'bataille', bg: 'marathon',
-    intro: 'Les Perses ont débarqué. Ils sont plus nombreux, et leurs meilleurs soldats sont au centre. Place tes dix rangs de citoyens-soldats, les hoplites.',
+    intro: 'Les Perses ont débarqué. Ils sont plus nombreux et leurs meilleurs soldats sont au centre. Place tes dix rangs de citoyens-soldats, les hoplites.',
     ennemi: [3, 5, 3],
     fait: 'Les Grecs gardent un centre mince et des ailes fortes. Le centre recule, mais les ailes se referment sur les Perses. Environ 10 000 Athéniens et 1 000 Platéens ont combattu.', src: 'Hérodote, 6, 111 à 117' },
   { id: 'flotte', acte: 2, an: '483', titre: 'L\'argent des mines', type: 'vote', bg: 'foltz0' },
@@ -44,12 +44,12 @@ const MOMENTS = [
     rappel: S => S.f.flotte ? 'de bâtir une flotte avec l\'argent des mines.' : 'de partager l\'argent des mines.',
     voix: [['homme4', 'Thémistocle', 'Dans un passage étroit, leurs navires vont se gêner.'], ['homme2', 'Un chef allié', 'Partons plus au sud, près de notre armée de terre.']],
     options: [
-      { l: 'Attendre les Perses dans le détroit de Salamine', r: S => { const th = S.f.exil === 'Thémistocle', fl = S.f.flotte; return { bat: fl ? (th ? 2 : 3) : 1, t: (fl ? 'Serrés dans le détroit, les navires perses se heurtent entre eux. Tes trières les éperonnent. C\'est une grande victoire.' : 'Les alliés se battent presque seuls. Ils gagnent de justesse, et ils te le rappelleront.') + (th ? ' Il a fallu faire revenir Thémistocle d\'exil en vitesse.' : ''), e: fl ? { d: 5, p: th ? 4 : 8 } : { p: -7, t: -4 }, c: fl ? { ram: 1 } : {}, lien: fl ? ['Tu as bâti une flotte', 'Athènes gagne à Salamine avec ses propres navires'] : ['Tu as partagé l\'argent des mines', 'Tu dépends des autres cités à Salamine'] }; } },
+      { l: 'Attendre les Perses dans le détroit de Salamine', r: S => { const th = S.f.exil === 'Thémistocle', fl = S.f.flotte; return { bat: fl ? (th ? 2 : 3) : 1, t: (fl ? 'Serrés dans le détroit, les navires perses se heurtent entre eux. Tes trières les éperonnent. C\'est une grande victoire.' : 'Les alliés se battent presque seuls. Ils gagnent de justesse et ils te le rappelleront.') + (th ? ' Il a fallu faire revenir Thémistocle d\'exil en vitesse.' : ''), e: fl ? { d: 5, p: th ? 4 : 8 } : { p: -7, t: -4 }, c: fl ? { ram: 1 } : {}, lien: fl ? ['Tu as bâti une flotte', 'Athènes gagne à Salamine avec ses propres navires'] : ['Tu as partagé l\'argent des mines', 'Tu dépends des autres cités à Salamine'] }; } },
       { l: 'Combattre en pleine mer', r: S => ({ bat: S.f.flotte ? 1 : 0, t: 'Au large, les Perses profitent de leur nombre et t\'encerclent. Des dizaines de navires coulent avant que les alliés te dégagent.', e: { p: S.f.flotte ? -7 : -12, t: -5 }, lien: ['Tu as combattu les Perses au large', 'Ils t\'ont encerclé, car ils étaient plus nombreux'] }) },
       { l: 'Reculer vers le sud avec les alliés', r: () => ({ t: 'Les alliés se disputent et plusieurs veulent rentrer chez eux. Il faut finalement se battre dans le détroit, en désordre.', e: { p: -6, d: -1 } }) }],
     fait: 'La flotte grecque attend dans le détroit et bat celle de Xerxès. Près de la moitié des navires viennent d\'Athènes.', src: 'Hérodote, 8, 40 à 96' },
   { id: 'delos', acte: 2, an: '477', titre: 'L\'alliance de Délos', type: 'choix', bg: 'delos',
-    intro: 'Des dizaines de cités s\'allient contre les Perses, et Athènes commande. Que doit donner chaque cité ?',
+    intro: 'Des dizaines de cités s\'allient contre les Perses. Athènes commande. Que doit donner chaque cité ?',
     voix: [['homme1', 'Un envoyé de Naxos', 'Nous voulons des alliés, pas des maîtres.'], ['homme2', 'Un trésorier', 'L\'argent est plus simple à compter que de vieux navires.']],
     options: [
       { l: 'De l\'argent, gardé au temple de Délos', r: () => ({ t: 'Le trésor commun est loin d\'Athènes. Tu dois en parler avec tes alliés avant d\'y toucher.', e: { t: 10, p: 1 }, f: { delos: 'temple', col: 1 } }) },
@@ -64,12 +64,12 @@ const MOMENTS = [
     fait: 'Les membres du conseil et la plupart des magistrats sont tirés au sort, pour donner la même chance à chaque citoyen. Les stratèges, eux, sont élus, car il faut savoir mener une armée.', src: 'Aristote, Constitution des Athéniens, 43 et 44' },
   { id: 'chantiers', acte: 3, an: '447', titre: 'Un seul trésor, tant de projets', type: 'budget', bg: 'phidias',
     intro: 'Périclès veut faire d\'Athènes la plus belle cité de Grèce. Mais le trésor n\'est pas sans fond. Choisis tes chantiers.',
-    projets: [['murs', 'Renforcer les Longs Murs', 'Ils relient la ville à son port.', 12], ['parthenon', 'Bâtir le Parthénon', 'Un temple pour Athéna, et du travail pour des centaines d\'artisans.', 18], ['navires', 'Réparer la flotte', 'Cinquante trières prennent l\'eau.', 9], ['odeon', 'Construire l\'Odéon', 'Une grande salle pour la musique et les fêtes.', 6]],
+    projets: [['murs', 'Renforcer les Longs Murs', 'Ils relient la ville à son port.', 12], ['parthenon', 'Bâtir le Parthénon', 'Un temple pour Athéna et du travail pour des centaines d\'artisans.', 18], ['navires', 'Réparer la flotte', 'Cinquante trières prennent l\'eau.', 9], ['odeon', 'Construire l\'Odéon', 'Une grande salle pour la musique et les fêtes.', 6]],
     fait: 'Le Parthénon est construit de 447 à 432. On accuse alors Périclès d\'embellir la ville avec l\'argent des alliés. Les historiens discutent encore de la part exacte.', src: 'Plutarque, Vie de Périclès, 12 et 13' },
   { id: 'tribunal', acte: 3, an: 'vers 445', titre: 'Avant la dernière goutte', type: 'tribunal', bg: 'clep',
     intro: 'Un citoyen est accusé d\'avoir volé l\'argent du temple. Il te demande de parler pour lui. Chaque parole fait couler de l\'eau. Choisis ce qui prouve quelque chose.',
     args: [['Les comptes sont gravés sur la pierre : rien ne manque.', 100, 'Une preuve que chacun peut vérifier.'], ['Un prêtre l\'a vu déposer l\'argent au temple.', 95, 'Un témoin direct, c\'est solide.'], ['Il vient d\'une vieille famille.', 5, 'Sa famille ne prouve rien.'], ['Son accusateur est un menteur et un lâche !', -35, 'Une insulte n\'est pas une preuve.'], ['Il a une femme et trois enfants.', 20, 'C\'est touchant, mais cela ne prouve rien.']],
-    fait: 'Un grand procès réunit 501 juges, parfois plus. Une horloge à eau, la clepsydre, mesure le temps de parole. D\'habitude, l\'accusé se défend lui-même, et un ami peut l\'aider.', src: 'Aristote, Constitution des Athéniens, 67 et 68' },
+    fait: 'Un grand procès réunit 501 juges, parfois plus. Une horloge à eau, la clepsydre, mesure le temps de parole. D\'habitude, l\'accusé se défend lui-même. Un ami peut l\'aider.', src: 'Aristote, Constitution des Athéniens, 67 et 68' },
   { id: 'marche', acte: 3, an: 'vers 440', titre: 'Un matin au marché', type: 'trier', bg: 'klenze', figures: 1,
     intro: 'À l\'Agora, tu entends des voix de tous les côtés. Qui parle ?',
     cases: [['Un citoyen', ''], ['La femme d\'un citoyen', ''], ['Un métèque', ''], ['Un esclave', '']],
@@ -88,9 +88,9 @@ const MOMENTS = [
   { id: 'guerre', acte: 4, an: '431', titre: 'Sparte envahit tes champs', type: 'choix', bg: 'murs',
     intro: 'L\'armée de Sparte, la meilleure de Grèce, brûle la campagne autour d\'Athènes. La foule crie : « Il faut sortir ! »',
     rappel: S => S.f.murs ? 'de renforcer les Longs Murs.' : 'de ne pas renforcer les Longs Murs.',
-    voix: [['homme2', 'Un paysan', 'Ils coupent mes oliviers, et nous ne faisons rien ?'], ['homme4', 'Périclès', 'Restons derrière les murs. La mer nous nourrira.']],
+    voix: [['homme2', 'Un paysan', 'Ils coupent mes oliviers et nous ne faisons rien ?'], ['homme4', 'Périclès', 'Restons derrière les murs. La mer nous nourrira.']],
     options: [
-      { l: 'Abriter tout le monde derrière les Longs Murs', r: S => S.f.murs ? ({ t: 'Les paysans abandonnent leurs fermes et s\'entassent en ville. Les murs tiennent et le blé arrive par la mer.', e: { p: -2, t: -3 }, c: { pay: -1 }, f: { abri: 1 }, lien: ['Tu as renforcé les Longs Murs', 'Sparte ne peut pas prendre la ville'] }) : ({ t: 'Les murs sont en mauvais état. Il faut les réparer la nuit, sous la menace, et cela coûte très cher.', e: { p: -6, t: -10 }, c: { pay: -1 }, f: { abri: 1 }, lien: ['Tu as négligé les Longs Murs', 'Il faut les réparer en pleine guerre'] }) },
+      { l: 'Abriter tout le monde derrière les Longs Murs', r: S => S.f.murs ? ({ t: 'Les paysans abandonnent leurs fermes et s\'entassent en ville. Les murs tiennent et le blé arrive par la mer.', e: { p: -2, t: -3 }, c: { pay: -1 }, f: { abri: 1 }, lien: ['Tu as renforcé les Longs Murs', 'Sparte ne peut pas prendre la ville'] }) : ({ t: 'Les murs sont en mauvais état. Il faut les réparer la nuit, sous la menace. Cela coûte très cher.', e: { p: -6, t: -10 }, c: { pay: -1 }, f: { abri: 1 }, lien: ['Tu as négligé les Longs Murs', 'Il faut les réparer en pleine guerre'] }) },
       { l: 'Sortir et affronter Sparte dans les champs', r: () => ({ t: 'Les hoplites de Sparte enfoncent tes lignes. Tu perds des centaines d\'hommes en une matinée.', e: { p: -11, t: -3 }, c: { pay: 1, fam: -1 } }) },
       { l: 'Accepter les conditions de Sparte', r: () => ({ t: 'Sparte t\'oblige à libérer plusieurs alliés. La paix tient un an, puis la guerre reprend.', e: { t: -11, p: 2, d: -3 } }) }],
     fait: 'Périclès fait entrer la population derrière les murs et compte sur la flotte. Sparte revient ravager la campagne presque chaque année.', src: 'Thucydide, 1, 143 et 2, 13 à 17' },
@@ -99,7 +99,7 @@ const MOMENTS = [
     voix: [['servante', 'Une mère', 'Plus personne n\'ose entrer chez les malades.'], ['homme1', 'Un citoyen', 'C\'est lui qui nous a enfermés ici !']],
     options: [
       { l: 'Lui donner une amende et élire un autre stratège', r: S => ({ t: 'La colère retombe un peu. Le peuple a montré qu\'il peut juger ses chefs. La maladie, elle, continue.', e: { p: S.f.abri ? 0 : 3, d: 3 }, f: { pericles: 'amende' } }) },
-      { l: 'Défendre Périclès devant la foule', r: S => ({ t: 'On te hue, mais on t\'écoute. Périclès reste, et meurt l\'année suivante, emporté par la maladie.', e: { p: S.f.abri ? -6 : -3, d: 4 }, c: { pay: -1, fam: 1 }, f: { pericles: 'defendu' } }) },
+      { l: 'Défendre Périclès devant la foule', r: S => ({ t: 'On te hue, mais on t\'écoute. Périclès reste. Il meurt l\'année suivante, emporté par la maladie.', e: { p: S.f.abri ? -6 : -3, d: 4 }, c: { pay: -1, fam: 1 }, f: { pericles: 'defendu' } }) },
       { l: 'Oublier la politique et payer des soins pour tous les habitants', r: () => ({ t: 'Citoyens, métèques et esclaves reçoivent de l\'eau et du pain. Le trésor se vide, mais la ville se tient debout.', e: { t: -8, p: 5 }, c: { ram: 1, art: 1 }, f: { soins: 1 } }) }],
     fait: 'Périclès est condamné à une amende, puis réélu. Il meurt de la maladie en 429. Elle a peut-être tué un habitant sur quatre.', src: 'Thucydide, 2, 47 à 65' },
   { id: 'mytilene', acte: 4, an: '427', titre: 'Le navire de la dernière chance', type: 'vote', bg: 'foltz' },
@@ -116,7 +116,7 @@ const MOMENTS = [
     options: [
       { l: 'Accepter la paix de Sparte', r: () => ({ t: 'Les murs tombent au son des flûtes. La ville est humiliée, mais elle est vivante.', e: { p: 3, d: -5 } }) },
       { l: 'Tenir encore', r: () => ({ t: 'Des gens meurent de faim dans les rues. Deux mois plus tard, tu signes la même paix.', e: { p: -13, d: -3 } }) },
-      { l: 'Discuter pour sauver quelques navires', r: S => ({ t: S.t >= 6 ? 'La discussion est longue. Sparte te laisse une douzaine de navires pour garder tes côtes.' : 'Tu n\'as plus rien à offrir. Sparte te fait attendre, et la faim fait des morts.', e: S.t >= 6 ? { p: 0, d: -2, t: -4 } : { p: -8, d: -4 }, lien: S.t >= 6 ? ['Tu as gardé de l\'argent dans le trésor', 'Tu peux négocier avec Sparte'] : ['Tu as vidé le trésor', 'Tu n\'as plus rien à offrir à Sparte'] }) }],
+      { l: 'Discuter pour sauver quelques navires', r: S => ({ t: S.t >= 6 ? 'La discussion est longue. Sparte te laisse une douzaine de navires pour garder tes côtes.' : 'Tu n\'as plus rien à offrir. Sparte te fait attendre et la faim fait des morts.', e: S.t >= 6 ? { p: 0, d: -2, t: -4 } : { p: -8, d: -4 }, lien: S.t >= 6 ? ['Tu as gardé de l\'argent dans le trésor', 'Tu peux négocier avec Sparte'] : ['Tu as vidé le trésor', 'Tu n\'as plus rien à offrir à Sparte'] }) }],
     fait: 'Athènes accepte. Elle garde douze navires et perd ses murs. Sparte soutient alors un groupe de trente hommes qui prend le pouvoir.', src: 'Xénophon, Helléniques, 2, 2' },
   { id: 'trente', acte: 5, an: '404', titre: 'La nuit des Trente', type: 'choix', bg: 'lear',
     intro: 'Les Trente gouvernent par la peur. Ils font tuer leurs opposants et prennent leurs biens. Tu entends des pas dans la rue.',

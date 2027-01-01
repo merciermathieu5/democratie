@@ -23,7 +23,7 @@ const VOTES = {
       pour: { nom: 'Bâtir la flotte', b: { pay: 1, ram: 6, art: 3, fam: 1 },
         riposte: { qui: 'Un riche citoyen', t: 'Cet argent est à vous ! Rentrez chez vous avec dix drachmes.', e: { pay: -4, art: -1 } },
         args: [
-          { ton: 'Un intérêt', t: 'Il faudra des milliers de rameurs, et ils seront payés.', e: { ram: 5, pay: 1 } },
+          { ton: 'Un intérêt', t: 'Il faudra des milliers de rameurs. Ils seront payés.', e: { ram: 5, pay: 1 } },
           { ton: 'Une raison', t: 'L\'île d\'Égine nous fait la guerre. Il nous faut des navires.', e: { pay: 3, fam: 2, ram: 1, art: 1 } },
           { ton: 'Une raison', t: 'Les Perses reviendront. Dix drachmes ne sauveront pas ta maison.', e: { pay: 4, fam: 3 }, repond: 1 },
           { ton: 'La colère', t: 'Ceux qui veulent l\'argent sont des égoïstes !', e: { pay: -3, ram: 1 }, colere: 1 }] },
@@ -77,7 +77,7 @@ const VOTES = {
         riposte: { qui: 'Périclès', t: 'Alors seuls les riches auront le temps de juger.', e: { pay: -3, ram: -1, art: -1 } },
         args: [
           { ton: 'L\'honneur', t: 'Juger est un honneur, pas un métier.', e: { art: 3, pay: 1 } },
-          { ton: 'Une raison', t: 'Certains viendront pour l\'argent, et non pour la justice.', e: { art: 2, pay: 3 } },
+          { ton: 'Une raison', t: 'Certains viendront pour l\'argent et non pour la justice.', e: { art: 2, pay: 3 } },
           { ton: 'Une raison', t: 'Aidons seulement ceux qui viennent de loin.', e: { pay: 5, ram: 1 }, repond: 1 },
           { ton: 'La colère', t: 'Les pauvres sont incapables de juger !', e: { ram: -1, pay: -2 }, colere: 1 }] } },
     oui: { t: 'Dès l\'aube, des rameurs et des paysans font la file devant les tribunaux.', e: { d: 10, t: -6 }, c: { ram: 1, pay: 1, fam: -1 }, f: { juges: 1 } },
@@ -94,21 +94,21 @@ const VOTES = {
         { ton: 'La justice', t: 'C\'est le peuple de Mytilène qui a rendu la ville. Il ne mérite pas la mort.', e: { ram: 4, pay: 3 } },
         { ton: 'Un intérêt', t: 'Une cité morte ne paiera plus jamais de tribut.', e: { art: 4, fam: 1, pay: 1 } },
         { ton: 'Une raison', t: 'La peur de mourir n\'a jamais empêché une révolte.', e: { fam: 3, pay: 2, art: 1 }, repond: 1 },
-        { ton: 'La colère', t: 'Cléon est un monstre, et vous aussi !', e: { ram: 1, pay: -1, fam: -1 }, colere: 1 }] } },
+        { ton: 'La colère', t: 'Cléon est un monstre et vous aussi !', e: { ram: 1, pay: -1, fam: -1 }, colere: 1 }] } },
     oui: { t: 'Un second navire part à toute vitesse. Les rameurs mangent sans cesser de ramer. Ils arrivent juste à temps.', e: { d: 6, p: 4 }, f: { mytilene: 1 } },
-    non: { t: 'L\'ordre est exécuté. Les alliés ont peur de toi, et ils te détestent.', e: { d: -6, p: -7, t: -4 }, f: { mytilene: 0 } },
+    non: { t: 'L\'ordre est exécuté. Les alliés ont peur de toi. Ils te détestent.', e: { d: -6, p: -7, t: -4 }, f: { mytilene: 0 } },
     fait: 'L\'ordre est annulé de justesse et le second navire arrive à temps. Mais, selon Thucydide, plus de mille meneurs de la révolte sont mis à mort.', src: 'Thucydide, 3, 36 à 50'
   },
   sicile: {
     q: 'Faut-il envoyer la flotte conquérir la Sicile ?',
     intro: 'Le jeune Alcibiade promet la richesse et la gloire. Il veut une énorme expédition vers la Sicile, très loin à l\'ouest. La foule est déjà conquise. Retiens-la.',
-    voix: { pay: 'Et Sparte ? Elle est tout près de mes champs.', ram: 'Des mois de salaire, et de l\'or au bout !', art: 'On va me commander des voiles et des armes.', fam: 'Qui paiera ces navires ? Nous, encore.' },
+    voix: { pay: 'Et Sparte ? Elle est tout près de mes champs.', ram: 'Des mois de salaire et de l\'or au bout !', art: 'On va me commander des voiles et des armes.', fam: 'Qui paiera ces navires ? Nous, encore.' },
     camps: { contre: { nom: 'Retenir la foule', b: { pay: 3, ram: 0, art: 2, fam: 4 },
       riposte: { qui: 'Alcibiade', t: 'C\'est l\'audace qui a fait notre grandeur ! Voulez-vous vieillir assis ?', e: { pay: -3, art: -2 } },
       args: [
         { ton: 'Une raison', t: 'Sparte est tout près. Qui gardera la cité ?', e: { pay: 5, art: 1 } },
         { ton: 'Une raison', t: 'Cette île est grande et bien peuplée. Nous la connaissons mal.', e: { art: 3, ram: 3 } },
-        { ton: 'Une raison', t: 'Il aura la gloire. C\'est toi qui vas ramer, et peut-être mourir.', e: { ram: 5, fam: 1, pay: 1 }, repond: 1 },
+        { ton: 'Une raison', t: 'Il aura la gloire. C\'est toi qui vas ramer et peut-être mourir.', e: { ram: 5, fam: 1, pay: 1 }, repond: 1 },
         { ton: 'La peur', t: 'Il faudrait une armée deux fois plus grosse !', e: { ram: -1, art: -2 }, piege: 'La foule crie : « D\'accord, doublons l\'armée ! »' }] } },
     oui: { t: 'La flotte part dans la joie. Deux ans plus tard, elle est détruite devant Syracuse. Des milliers d\'hommes ne reviendront pas.', e: { p: -12, t: -14, d: -2 }, c: { ram: -1 }, f: { sicile: 1 } },
     non: { t: 'L\'expédition est annulée. Alcibiade est furieux, mais la flotte reste au port.', e: { p: 4, t: 4, d: 3 }, f: { sicile: 0 } },
@@ -124,7 +124,7 @@ const VOTES = {
       args: [
         { ton: 'Une raison', t: 'Pourquoi nous réunir hors des murs ? On veut nous faire peur.', e: { art: 3, pay: 1, fam: 1 } },
         { ton: 'La justice', t: 'Les rameurs sont à Samos. Ne votons pas sans eux.', e: { pay: 3, art: 2 } },
-        { ton: 'Une raison', t: 'Les Perses n\'ont rien donné, et rien ne prouve qu\'ils paieront.', e: { art: 4, pay: 2, fam: 1 }, repond: 1 },
+        { ton: 'Une raison', t: 'Les Perses n\'ont rien donné. Rien ne prouve qu\'ils paieront.', e: { art: 4, pay: 2, fam: 1 }, repond: 1 },
         { ton: 'La colère', t: 'Traîtres ! Vous le paierez !', e: { pay: -1, art: -2 }, colere: 1 }] } },
     oui: { t: 'Les Quatre-Cents prennent le pouvoir. À Samos, les rameurs refusent d\'obéir et élisent leurs propres chefs. Le régime tombe après quatre mois.', e: { d: -18, p: -6 }, f: { coup: 1 } },
     non: { t: 'La proposition est repoussée. Les conjurés se taisent, pour l\'instant.', e: { d: 6, p: -2 }, f: { coup: 0 } },

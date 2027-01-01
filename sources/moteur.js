@@ -50,14 +50,14 @@ function finMarathon(l, en) {
   if (ailes && !g[1]) return { lignes: g, t: 'Ton centre recule, mais tes ailes se referment. Les Perses sont encerclés et courent vers leurs navires. Victoire éclatante !', e: { d: 5, p: 8 } };
   if (ailes) return { lignes: g, t: 'Toute la ligne avance et les Perses reculent vers leurs navires. Victoire !', e: { d: 4, p: 6 } };
   if (nb) return { lignes: g, t: 'Une aile cède et la mêlée est terrible. Les alliés de Platée te sauvent, mais beaucoup d\'Athéniens sont morts.', e: { d: 1, p: -6 } };
-  return { lignes: g, t: 'Les Perses percent partout. Il faut toute la nuit, et toute la ville, pour les repousser.', e: { p: -12 } };
+  return { lignes: g, t: 'Les Perses percent partout. Il faut toute la nuit et toute la ville pour les repousser.', e: { p: -12 } };
 }
 function finTribus(erreurs) { return erreurs ? { t: 'Certaines tribus obéissent encore à une grande famille. Le mélange n\'est pas complet.', e: { d: 5, p: -3 }, c: { fam: 1 }, f: { tribus: 0 } } : { t: 'Un pêcheur, un potier et un berger votent maintenant dans la même tribu. Les grandes familles perdent leurs régions.', e: { d: 12, p: -2 }, c: { pay: 1, fam: -1 }, f: { tribus: 1 } }; }
 function finTri(S, bons, n) { S.juste[0] += bons; S.juste[1] += n; return { t: bons === n ? 'Aucune erreur. On te salue dans la rue.' : bons >= n - 2 ? bons + ' bonnes réponses sur ' + n + '. Tu connais bien ta cité.' : bons + ' bonnes réponses sur ' + n + '. Il y a eu de la confusion.', e: { d: bons, p: bons === n ? 2 : bons >= n - 2 ? 0 : -3 } }; }
 function finPorte(S, bons, n) { S.juste[0] += bons; S.juste[1] += n; return { t: bons === n ? 'Aucune erreur à la porte. L\'assemblée peut commencer.' : bons + ' bonnes décisions sur ' + n + '. ' + (bons < n - 2 ? 'Des gens crient à l\'injustice.' : 'Quelques protestations, puis le calme revient.'), e: { d: Math.round(bons * .7), p: bons === n ? 2 : bons < n - 2 ? -5 : -1 } }; }
 function finTessons(S, c) {
   const v = [2000, 1000, 1500 + S.colere * 500]; if (c < 2) v[c] += 1500; const tot = v[0] + v[1] + v[2], noms = ['Aristide', 'Thémistocle', 'Toi'], m = v.indexOf(Math.max(...v)), part = tot >= 6000;
-  if (!part) return { v, tot, t: 'Il manque des tessons. Personne ne part, et la dispute continue.', e: { p: -4, d: -1 }, f: { exil: '' } };
+  if (!part) return { v, tot, t: 'Il manque des tessons. Personne ne part et la dispute continue.', e: { p: -4, d: -1 }, f: { exil: '' } };
   if (m === 0) return { v, tot, t: 'Aristide, qu\'on surnomme « le Juste », quitte la ville pour dix ans. Thémistocle a les mains libres.', e: { d: 3, p: 2 }, f: { exil: 'Aristide' } };
   return { v, tot, t: 'Thémistocle part pour dix ans. C\'est pourtant lui qui connaît le mieux la mer.', e: { d: 2, p: 1 }, f: { exil: 'Thémistocle' } };
 }
@@ -73,7 +73,7 @@ function finBudget(S, l, allies) {
 }
 function finTribunal(S, dits) {
   const A = MOMENTS.find(m => m.id === 'tribunal').args, base = S.f.juges ? 110 : 70, j = borne(dits.reduce((t, i) => t + A[i][1], base), 0, 501), g = j >= 251;
-  return { j, base, gagne: g, t: g ? 'Acquitté ! Tes preuves ont convaincu les juges.' : 'Condamné. La pitié et les insultes ne prouvent rien.', e: g ? { d: 3, p: 3 } : { p: -4 }, f: { proces: g ? 1 : 0 }, lien: S.f.juges ? ['Tu as fait payer les juges', 'Des pauvres jugent, et ils t\'écoutent au tribunal'] : ['Tu as refusé de payer les juges', 'Au tribunal, les juges sont surtout des riches'] };
+  return { j, base, gagne: g, t: g ? 'Acquitté ! Tes preuves ont convaincu les juges.' : 'Condamné. La pitié et les insultes ne prouvent rien.', e: g ? { d: 3, p: 3 } : { p: -4 }, f: { proces: g ? 1 : 0 }, lien: S.f.juges ? ['Tu as fait payer les juges', 'Des pauvres jugent et ils t\'écoutent au tribunal'] : ['Tu as refusé de payer les juges', 'Au tribunal, les juges sont surtout des riches'] };
 }
 function portrait(S) {
   if (S.d >= 75 && S.p >= 55) return ['La voix du peuple', 'Ta famille a donné le pouvoir au peuple sans déchirer la cité. Peu d\'orateurs y sont arrivés.'];

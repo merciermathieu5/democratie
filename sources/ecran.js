@@ -25,7 +25,7 @@ function etiquette(e) { return ['d', 'p', 't'].filter(k => e[k]).map(k => `<li c
 /* ---- accueil ---- */
 function accueil() {
   jeton++; S = null; E = {}; tete(); fond('foltz'); const sv = lit();
-  pose(`<div class="acc"><h1>Demokratia</h1><p class="ac">Prends la parole devant Athènes. Convaincs la foule, et regarde le peuple décider.</p>
+  pose(`<div class="acc"><h1>Demokratia</h1><p class="ac">Prends la parole devant Athènes. Convaincs la foule et regarde le peuple décider.</p>
   <div class="act">${sv ? bt('reprendre', 'Reprendre ma partie', 'or') : ''}${bt('nouveau', 'Nouvelle partie', sv ? '' : 'or')}${bt('actes', 'Choisir un acte')}${bt('regles', 'Comment jouer')}</div>
   <footer><img src="${IMG.logo}" alt="Centre de services scolaire de Kamouraska–Rivière-du-Loup"><p><b>Mathieu Mercier</b><br>Conception</p><a href="mailto:mmercier@csskamloup.gouv.qc.ca">Me joindre</a><button class="lien" data-a="sources">Sources</button></footer></div>`, 'accueil');
 }
@@ -130,7 +130,7 @@ function trJoue() { const m = M(); if (!E.ord) { E.ord = melange(S, m.items.map(
 
 /* ---- la porte ---- */
 function pJoue() { const m = M(); if (!E.ord) { E.ord = melange(S, m.gens.map((_, i) => i)); E.k = 0; E.bons = 0; E.rep = null; } const g = m.gens[E.ord[E.k]], f = E.rep != null, ok = f && !!g[3] === E.rep;
-  pose(`<div class="porte"><img class="med" src="${IMG['f-' + g[0]]}" alt=""><div class="qui"><h2>${g[1]}</h2><p>${g[2]}</p></div><div class="regles"><b>Pour voter, il faut être</b><ul><li>un homme</li><li>libre, et non esclave</li><li>âgé de 18 ans ou plus</li><li class="cle">${m.parents === 1 ? 'né d\'un père athénien' : 'né d\'un père et d\'une mère athéniens, si on est inscrit après 451'}</li></ul></div></div><div class="bas"><p class="num">${E.k + 1} sur ${m.gens.length}</p>${f ? `<p class="retro" aria-live="polite"><b>${ok ? 'Bien jugé.' : 'Erreur à la porte.'}</b> ${g[3] ? 'Cette personne peut entrer.' : 'Cette personne ne peut pas entrer.'} ${g[4]}</p>${bt('portesuite', E.k < m.gens.length - 1 ? 'Personne suivante' : 'Fermer la porte', 'or')}` : `<div class="act">${bt('entre', 'Laisser entrer', 'or gros')}${bt('refuse', 'Refuser', 'gros')}</div>`}</div>`, 'garde'); }
+  pose(`<div class="porte"><img class="med" src="${IMG['f-' + g[0]]}" alt=""><div class="qui"><h2>${g[1]}</h2><p>${g[2]}</p></div><div class="regles"><b>Pour voter, il faut être</b><ul><li>un homme</li><li>libre et non esclave</li><li>âgé de 18 ans ou plus</li><li class="cle">${m.parents === 1 ? 'né d\'un père athénien' : 'né d\'un père et d\'une mère athéniens, si on est inscrit après 451'}</li></ul></div></div><div class="bas"><p class="num">${E.k + 1} sur ${m.gens.length}</p>${f ? `<p class="retro" aria-live="polite"><b>${ok ? 'Bien jugé.' : 'Erreur à la porte.'}</b> ${g[3] ? 'Cette personne peut entrer.' : 'Cette personne ne peut pas entrer.'} ${g[4]}</p>${bt('portesuite', E.k < m.gens.length - 1 ? 'Personne suivante' : 'Fermer la porte', 'or')}` : `<div class="act">${bt('entre', 'Laisser entrer', 'or gros')}${bt('refuse', 'Refuser', 'gros')}</div>`}</div>`, 'garde'); }
 
 /* ---- ostracisme ---- */
 function osJoue() { const c = E.c, x = c == null ? { v: [2000, 1000, 1500 + S.colere * 500], tot: 4500 + S.colere * 500 } : E.os;

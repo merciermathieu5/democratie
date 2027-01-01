@@ -3,11 +3,11 @@
 Jeu sérieux d'histoire, 1re secondaire. Réalité sociale : « Une première expérience de démocratie » (Athènes).
 Conception : Mathieu Mercier.
 
-L'élève joue une famille d'orateurs, de 594 à 403 av. J.-C. Il ne gouverne pas : il prend la parole, et l'assemblée vote.
+L'élève joue une famille d'orateurs, de 594 à 403 av. J.-C. Il ne gouverne pas : il prend la parole et l'assemblée vote.
 
 ## Jouer
 
-Ouvrir `index.html`. Tout est dans ce seul fichier, et le jeu fonctionne hors ligne. La partie est gardée sur l'appareil.
+Ouvrir `index.html`. Tout est dans ce seul fichier et le jeu fonctionne hors ligne. La partie est gardée sur l'appareil.
 
 ## Contenu : 5 actes, 26 moments et un bilan
 
