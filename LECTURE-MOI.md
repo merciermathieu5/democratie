@@ -1,152 +1,33 @@
-# Demokratia — Gouverner Athènes au nom du peuple
+# Demokratia
 
-Jeu sérieux pour le premier cycle du secondaire (Histoire et éducation à la
-citoyenneté, 1ʳᵉ secondaire). Réalité sociale : **« Une première expérience de
-démocratie »** (Athènes, 5ᵉ siècle av. J.-C.).
+Jeu sérieux d'histoire, 1re secondaire. Réalité sociale : « Une première expérience de démocratie » (Athènes).
+Conception : Mathieu Mercier.
 
-Le joueur dirige Athènes et prend des décisions qui font (ou défont) la
-démocratie. Même mécanique que *Legatus* — mais le sens politique est **inversé** :
-dans Legatus, le pouvoir vient d'en haut (l'empereur peut te rappeler) ; ici, il
-vient **d'en bas** (le peuple peut te chasser du pouvoir).
+L'élève joue une famille d'orateurs, de 594 à 403 av. J.-C. Il ne gouverne pas : il prend la parole, et l'assemblée vote.
 
-> **Jeu complet : 24 décisions en 5 actes**, de la naissance de la démocratie
-> (Clisthène) à la fin de l'hégémonie athénienne (404-403 av. J.-C.), en passant
-> par les guerres médiques, l'âge d'or de Périclès et la guerre du Péloponnèse.
+## Jouer
 
-## Lancer le jeu
+Ouvrir `index.html`. Tout est dans ce seul fichier, et le jeu fonctionne hors ligne. La partie est gardée sur l'appareil.
 
-Double-clique `index.html` — aucun serveur requis, fonctionne hors-ligne.
+## Contenu : 5 actes, 26 moments et un bilan
 
-## Les quatre jauges
+1. La naissance : les dettes (Solon), la garde de Pisistrate, les tribus de Clisthène, les institutions
+2. Face aux Perses : l'entrée de la Pnyx, Marathon, l'argent des mines, l'ostracisme, Salamine, l'alliance de Délos
+3. L'âge d'or : l'Aréopage, le salaire des juges, le tirage au sort, les chantiers, le tribunal, le marché
+4. La guerre : Samos, Sparte, la maladie, Mytilène, la loi de 451, la Sicile
+5. La chute et le retour : les Quatre-Cents, la reddition, les Trente, l'amnistie
 
-- **Démocratie** — *ta mission* : donner le pouvoir au peuple (le contraire de
-  l'oligarchie). À surveiller : si elle reste trop basse, les familles riches
-  reprennent le contrôle (fin « retour de l'oligarchie »).
-- **Paix sociale** — l'entente entre les habitants de la cité. À 0, la cité se
-  déchire (révolte, guerre civile).
-- **Soutien du peuple** — la confiance des citoyens en toi. À 0, le peuple te
-  chasse du pouvoir.
-- **Trésor de la cité** — l'argent (la flotte, la guerre, les chantiers). Le
-  revenu par tour s'affiche en drachmes (« dr. »).
+Bilan : relier ses choix à leurs effets, comparer Athènes et le Québec, puis imprimer une page pour discuter en classe.
 
-Comme dans Legatus, **l'option qui fait le plus avancer une jauge coûte presque
-toujours ailleurs**. On ne maximise pas tout : la maîtrise, c'est l'équilibre.
+Trois niveaux : Apprenti, Orateur, Stratège. On peut aussi commencer par l'acte de son choix.
 
-## Les cinq actes (24 décisions)
+## Ce qui est historique et ce qui ne l'est pas
 
-**Acte I — Donner le pouvoir au peuple** : les dettes des paysans (Solon) · qui
-peut voter · la réforme de Clisthène · l'assemblée du peuple (l'ecclésia).
+Les encadrés « Dans les faits » et les dates viennent des sources nommées dans le jeu (bouton Sources). Les mains levées, les jauges, les coûts, les dés de bataille et les paroles de la foule sont des règles de jeu ou sont inventés.
 
-**Acte II — Affronter les Perses** : Marathon (Darius) · construire une flotte de
-trières (Thémistocle, financée par les mines du Laurion) · Salamine (Xerxès) ·
-fonder la Ligue de Délos.
+## Modifier
 
-**Acte III — L'âge d'or de Périclès** : payer les citoyens pour qu'ils participent
-(le misthos) · bâtir le Parthénon · embellir l'Acropole (les Propylées) · le
-quartier des sculpteurs · améliorer l'Agora · les Longs Murs jusqu'au Pirée · le
-port du Pirée et les métèques · l'ostracisme. *(C'est l'acte des grands travaux :
-la plupart de ces décisions coûtent de l'argent — le trésor se gagne par l'empire
-et le commerce, et se dépense ici en culture et en infrastructures.)*
+Les textes sont dans `sources/votes.js` et `sources/moments.js`. Ensuite : `cd sources`, puis `python3 batir.py`.
+`node sim.js` simule des milliers de parties pour vérifier l'équilibre.
 
-**Acte IV — Tenir l'empire** : une cité alliée se révolte (Samos) · les tensions
-avec Sparte (Mégare) · la guerre du Péloponnèse éclate (431) · la peste et les
-meneurs démagogues (mort de Périclès).
-
-**Acte V — La fin de l'hégémonie** : la grande expédition de Sicile (415) · le coup
-oligarchique des Quatre-Cents (411) · la défaite face à Sparte (404) · le
-rétablissement de la démocratie (403).
-
-Au début de chaque acte (II à V), un **intermède** marque le passage du temps, un
-**malus** traduit la pression de l'époque (guerre, tensions impériales), et le
-peuple **juge tes progrès démocratiques** : si la démocratie est trop faible, il te
-chasse.
-
-### Note d'équilibre
-
-Les grandes avancées démocratiques (libérer les pauvres, le vote pour tous, les
-tribus de Clisthène, l'assemblée souveraine) **mécontentent les familles riches** et
-coûtent de la *Paix sociale* : pousser la démocratie **et** l'empire sans ménager
-alliés et citoyens mène à la crise oligarchique (411, 404). Le niveau **Périclès**
-est exigeant : seul un jeu équilibré y atteint l'apogée.
-
-## Deux documents à confronter
-
-Avant chaque décision, l'élève lit **deux documents** : un point de vue, puis un
-autre. Ils sont inspirés du **corpus HEC** de la réalité sociale et du site
-muniverssocial.ca.
-
-> **Sources :** les textes sont des **adaptations** rédigées en mots
-> simples pour des élèves de 12-13 ans — **et non des citations exactes**. Pour
-> cette raison, **aucune source n'est affichée** dans le jeu : il vaut mieux pas
-> de référence qu'une fausse. Si tu en as besoin pour une évaluation, ajoute les
-> **vraies sources** de ton corpus en remettant un champ `ref:"…"` dans `source`
-> (Document 1) et `source2` (Document 2) de chaque étape, dans
-> `assets/js/stratege-data.js` (le jeu l'affichera automatiquement).
-
-Un **délai de lecture** (6 s par défaut, réglable via `delaiLecture`) force la
-lecture des documents avant d'ouvrir les choix.
-
-## Niveaux et fins
-
-Trois niveaux (**Apprenti / Stratège / Périclès**) règlent le seuil à partir
-duquel la cité se déchire. La partie se termine par un **bilan** (trajectoire des
-jauges, journal des décisions, points forts, documents négligés) ou par une **fin
-d'échec** (la cité se déchire · le retour de l'oligarchie · chassé par le peuple).
-
-## Où ajuster (tout est dans `assets/js/stratege-data.js`)
-
-- `etapes[]` : chaque décision, ses options, leurs `effets` sur les jauges, la
-  `consequence` affichée et le **« pourquoi »** historique.
-- `bilans`, `echecs`, `difficultes`, `revenu`, `docAlerts` : réglages du jeu.
-- Les **effets sur les jauges sont des hypothèses pédagogiques — à valider et
-  ajuster selon ton jugement.**
-
-## Personnages et images
-
-Le dossier `outils/gen-grec.py` génère les personnages SVG (6 rôles × 4
-expressions) : `python3 gen-grec.py export ../assets/img/perso`. Les vignettes
-(carte de la Grèce, l'assemblée, la trière, Marathon, l'alliance) et le décor de
-l'agora sont dans `assets/img/`.
-
-## Décors par lieu
-
-Chaque étape peut définir un champ `decor` (repli : l'agora). Six lieux
-disponibles : `campagne` (dettes des paysans), `pnyx` (l'assemblée),
-`port` (le Pirée, la flotte), `mer` (Salamine, Délos, expéditions),
-`chantier` (l'Acropole en travaux), `guerre` (plaine de bataille, camp).
-Les fins d'échec et de mandat acceptent aussi `decor`. Le générateur
-`outils/gen-decors.py` produit les six fonds :
-`python3 gen-decors.py export ../assets/img`.
-
-Habillage céramique : options de décision en **ostraka** (tessons numérotés
-α, β, γ — clin d'œil à l'ostracisme), méandre discret au bas de la case et en
-haut des modales, et le personnage de la case **réagit** à ta décision
-(expression et petit sursaut), visible derrière la fenêtre de conséquences.
-
-## Frise chronologique et récap d'acte
-
-La barre de progression est une **frise chronologique** : cinq segments datés
-(dates-ancrage « v. 594 · 490 · v. 460 · 440 · 415 → 403 av. J.-C. »), l'acte en
-cours mis en évidence, un point par décision. Réglages dans
-`stratege-data.js` : `frise[]` (num + date par acte), `friseFin`, `friseEre`.
-Sans `frise`, le moteur retombe sur l'ancienne barre à points (compatibilité
-Legatus).
-
-À chaque intermède, un **récap de l'acte qui s'achève** (carte parchemin)
-résume l'impact net des décisions de l'acte : pastilles par jauge, phrase de
-synthèse (plus forte avancée / plus fort recul) et rappel du nombre de
-décisions prises malgré la mise en garde des documents.
-
-## Trame sonore
-
-Le fichier `assets/audio/stratege-trame.mp3` est, **pour l'instant, la trame de
-cuivres de Legatus** (placeholder). À remplacer par une pièce grecque (lyre/aulos)
-si tu veux ; le lecteur est dans `assets/js/stratege-audio.js`.
-
-## Validation
-
-Le harnais est livré (`outils/harnais-demokratia.js`, lancer `npm i jsdom` puis
-`node outils/harnais-demokratia.js`). Il joue des parties entières
-(jeu sage, imprudent, timide, mauvais) sur les **trois niveaux** : amorçage, 20
-décisions, intermèdes et malus d'acte, conséquences, bilans et fins d'échec, sans
-erreur d'exécution.
+L'ancienne version (24 décisions) reste dans l'historique, sous l'étiquette `ancienne-version`.
