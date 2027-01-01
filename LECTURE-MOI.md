@@ -30,4 +30,4 @@ Les encadrés « Dans les faits » et les dates viennent des sources nommées da
 Les textes sont dans `sources/votes.js` et `sources/moments.js`. Ensuite : `cd sources`, puis `python3 batir.py`.
 `node sim.js` simule des milliers de parties pour vérifier l'équilibre.
 
-L'ancienne version (24 décisions) reste dans l'historique, sous l'étiquette `ancienne-version`.
+L'ancienne version (24 décisions) reste dans la branche `ancienne-version`.
